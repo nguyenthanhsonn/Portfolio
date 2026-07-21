@@ -88,7 +88,7 @@ export default function Hero() {
           
           {/* Row 1: Heading title1 (left) + Capsule Projects Buttons (right) */}
           <div className="flex items-center justify-between flex-wrap gap-4 w-full">
-            <h1 className="text-5xl sm:text-7xl md:text-[90px] lg:text-[115px] xl:text-[130px] font-mono-code font-bold tracking-tighter text-white leading-none">
+            <h1 className="text-3xl sm:text-6xl md:text-[90px] lg:text-[115px] xl:text-[130px] font-mono-code font-bold tracking-tighter text-white leading-none">
               {t.hero.title1}
             </h1>
 
@@ -116,7 +116,7 @@ export default function Hero() {
               dangerouslySetInnerHTML={{ __html: t.hero.tagline }}
             />
 
-            <h1 className="text-5xl sm:text-7xl md:text-[90px] lg:text-[115px] xl:text-[130px] font-mono-code font-bold tracking-tighter text-white leading-none md:text-right w-full md:w-auto">
+            <h1 className="text-3xl sm:text-6xl md:text-[90px] lg:text-[115px] xl:text-[130px] font-mono-code font-bold tracking-tighter text-white leading-none md:text-right w-full md:w-auto">
               {t.hero.title2}
             </h1>
           </div>
