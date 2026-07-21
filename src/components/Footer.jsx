@@ -14,7 +14,7 @@ export default function Footer({ onOpenContact }) {
       {/* Decorative background curve */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] border border-white/10 rounded-t-full pointer-events-none opacity-20" />
 
-      <div className="w-full relative z-10">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 box-border relative z-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
           
           <div className="flex flex-col items-center md:items-start text-center md:text-left">

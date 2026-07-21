@@ -70,10 +70,10 @@ export default function App() {
           </div>
         </main>
 
-        <div data-aos="fade-up">
-          <Footer onOpenContact={() => setIsContactOpen(true)} />
-        </div>
+      </div>
 
+      <div data-aos="fade-up" className="relative z-10">
+        <Footer onOpenContact={() => setIsContactOpen(true)} />
       </div>
 
       {/* Render ContactModal at root viewport level to avoid AOS parent transform issues */}
