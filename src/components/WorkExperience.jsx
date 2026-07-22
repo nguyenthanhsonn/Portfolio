@@ -42,7 +42,7 @@ export default function WorkExperience() {
 
           {/* Vertical Timeline Track Line - Centered on desktop, left on mobile */}
           <div
-            className="absolute left-[17px] md:left-1/2 top-4 bottom-4 w-[2px] bg-gradient-to-b from-purple-500/80 via-purple-500/30 to-white/10 -translate-x-1/2"
+            className="absolute left-[16px] md:left-1/2 top-4 bottom-4 w-[2px] bg-gradient-to-b from-purple-500/80 via-purple-500/30 to-white/10 -translate-x-1/2"
             data-aos="fade-down"
             data-aos-duration="1200"
           />
@@ -56,12 +56,12 @@ export default function WorkExperience() {
                 <div
                   key={index}
                   onClick={() => setActiveRow(index)}
-                  className="relative flex flex-col md:flex-row items-center w-full transition-all duration-300 md:flex-row"
+                  className="relative flex flex-col md:flex-row items-center w-full transition-all duration-300"
                 >
 
                   {/* Timeline Dot Node */}
                   <div
-                    className={`absolute left-[10px] md:left-1/2 w-4 h-4 rounded-full border-2 bg-[#08080a] z-10 -translate-x-1/2 transition-all duration-500 ${isActive
+                    className={`absolute left-[16px] md:left-1/2 w-4 h-4 rounded-full border-2 bg-[#08080a] z-10 -translate-x-1/2 transition-all duration-500 ${isActive
                         ? 'border-purple-500 bg-white scale-125 shadow-[0_0_15px_#c084fc]'
                         : 'border-white/20'
                       }`}
@@ -72,7 +72,7 @@ export default function WorkExperience() {
 
                   {/* Left Column Card (Visible for even rows, spacer for odd rows) */}
                   <div
-                    className="w-full md:w-[45%] flex justify-end px-4 md:px-6"
+                    className="w-full md:w-[45%] flex justify-start md:justify-end pl-10 pr-4 md:px-6"
                     data-aos={isLeft ? "fade-right" : ""}
                     data-aos-delay={index * 100}
                   >
@@ -117,7 +117,7 @@ export default function WorkExperience() {
 
                   {/* Right Column Card (Visible for odd rows, spacer for even rows) */}
                   <div
-                    className="w-full md:w-[45%] flex justify-start px-4 md:px-6 ml-4 md:ml-0"
+                    className="w-full md:w-[45%] flex justify-start pl-10 pr-4 md:px-6"
                     data-aos={!isLeft ? "fade-left" : ""}
                     data-aos-delay={index * 100}
                   >

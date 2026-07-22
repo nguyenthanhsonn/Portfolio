@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ArrowLeft, X, CheckCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
+import { animate, stagger, splitText } from 'animejs';
 
 const GithubIcon = () => (
   <svg className="w-4 h-4 fill-current transition-colors" viewBox="0 0 24 24">
@@ -27,6 +28,46 @@ export default function Hero() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [isHovered, setIsHovered] = useState(false);
+
+  const title1Ref = useRef(null);
+  const title2Ref = useRef(null);
+
+  useEffect(() => {
+    if (!title1Ref.current || !title2Ref.current) return;
+
+    const target1 = title1Ref.current;
+    const target2 = title2Ref.current;
+
+    // Reset nodes to original text before splitting to avoid multiple splittings on mount/update
+    target1.textContent = t.hero.title1;
+    target2.textContent = t.hero.title2;
+
+    const { chars: chars1 } = splitText(target1, { words: false, chars: true });
+    const { chars: chars2 } = splitText(target2, { words: false, chars: true });
+
+    const allChars = [...chars1, ...chars2];
+
+    const anim = animate(allChars, {
+      y: [
+        { to: '-2.75rem', ease: 'outExpo', duration: 600 },
+        { to: 0, ease: 'outBounce', duration: 800, delay: 100 }
+      ],
+      rotate: {
+        from: '-1turn',
+        delay: 0
+      },
+      delay: stagger(50),
+      ease: 'inOutCirc',
+      loopDelay: 1000,
+      loop: true
+    });
+
+    return () => {
+      try {
+        anim.pause();
+      } catch (e) {}
+    };
+  }, [t.hero.title1, t.hero.title2]);
 
   const slides = t.projects || [];
 
@@ -88,7 +129,7 @@ export default function Hero() {
           
           {/* Row 1: Heading title1 (left) + Capsule Projects Buttons (right) */}
           <div className="flex items-center justify-between flex-wrap gap-4 w-full">
-            <h1 className="text-3xl sm:text-6xl md:text-[90px] lg:text-[115px] xl:text-[130px] font-mono-code font-bold tracking-tighter text-white leading-none">
+            <h1 ref={title1Ref} className="text-3xl sm:text-6xl md:text-[90px] lg:text-[115px] xl:text-[130px] font-mono-code font-bold tracking-tighter text-white leading-none">
               {t.hero.title1}
             </h1>
 
@@ -116,7 +157,7 @@ export default function Hero() {
               dangerouslySetInnerHTML={{ __html: t.hero.tagline }}
             />
 
-            <h1 className="text-3xl sm:text-6xl md:text-[90px] lg:text-[115px] xl:text-[130px] font-mono-code font-bold tracking-tighter text-white leading-none md:text-right w-full md:w-auto">
+            <h1 ref={title2Ref} className="text-3xl sm:text-6xl md:text-[90px] lg:text-[115px] xl:text-[130px] font-mono-code font-bold tracking-tighter text-white leading-none md:text-right w-full md:w-auto">
               {t.hero.title2}
             </h1>
           </div>
